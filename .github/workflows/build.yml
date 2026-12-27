@@ -25,10 +25,11 @@ jobs:
           gradle-version: '8.12'
 
       - name: Build with Gradle
+        working-directory: spearswapper-1.21.11
         run: gradle build
 
       - name: Upload built mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: spearswapper-1.21.11-jar
-          path: build/libs/*.jar
+          path: spearswapper-1.21.11/build/libs/*.jar
