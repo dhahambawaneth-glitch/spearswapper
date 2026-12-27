@@ -11,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.text.Text;
 import org.lwjgl.glfw.GLFW;
+import net.minecraft.util.Identifier;
 
 public class SpearSwapperClient implements ClientModInitializer {
     private static KeyBinding swapKey;
@@ -22,7 +23,8 @@ public class SpearSwapperClient implements ClientModInitializer {
                 "key.spearswapper.swap",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.spearswapper"
+                KeyBinding.Category.create(Identifier.of("spearswapper", "general"))
+
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
@@ -35,10 +37,10 @@ public class SpearSwapperClient implements ClientModInitializer {
     }
 
     private void handleSpearSwap(PlayerInventory inv, MinecraftClient client) {
-        int currentSlot = inv.selectedSlot;
+        int currentSlot = inv.getSelectedSlot();
 
         if (isSpear(inv.getStack(currentSlot)) && previousSlot != -1) {
-            inv.selectedSlot = previousSlot;
+            inv.setSelectedSlot(previousSlot);
             previousSlot = -1;
             return;
         }
@@ -46,7 +48,7 @@ public class SpearSwapperClient implements ClientModInitializer {
         int spearSlot = findSpearInHotbar(inv);
         if (spearSlot != -1) {
             previousSlot = currentSlot;
-            inv.selectedSlot = spearSlot;
+            inv.setSelectedSlot(spearSlot);
         } else if (client.player != null) {
             client.player.sendMessage(Text.literal("§cNo spear found in hotbar!"), true);
         }
